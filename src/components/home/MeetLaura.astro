@@ -1,0 +1,61 @@
+---
+import Button from '@components/ui/Button.astro';
+import { lauraBio, lauraHighlights } from '@data/stats';
+import { portraitLaura } from '@data/site';
+import { Icon } from 'astro-icon/components';
+
+const portrait = portraitLaura;
+---
+
+<section class="bg-cream py-20 md:py-30">
+  <div class="max-w-site mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <div data-reveal class="relative">
+        <div
+          class="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.18)]"
+        >
+          <img
+            src={portrait}
+            alt="Laura Orlando, founder of Varese Wedding"
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+        <div
+          class="absolute -top-6 -left-6 bg-white rounded-full px-6 py-4 shadow-lg hidden md:flex flex-col items-center"
+        >
+          <span class="font-serif text-3xl text-gold leading-none">20+</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-ink-muted mt-1"
+            >Years</span
+          >
+        </div>
+      </div>
+
+      <div data-reveal data-reveal-delay="1">
+        <p class="pre-label mb-2">Nice to meet you</p>
+        <h2 class="h-display mb-6">
+          I'm Laura Orlando<span class="text-gold">.</span>
+        </h2>
+
+        <div class="space-y-4 text-base text-ink-body mb-8 max-w-prose">
+          {lauraBio.map((p) => <p>{p}</p>)}
+        </div>
+
+        <ul class="space-y-3 mb-10">
+          {
+            lauraHighlights.map((h) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-1 w-5 h-5 rounded-full bg-gold/15 flex items-center justify-center shrink-0">
+                  <Icon name="lucide:check" class="w-3 h-3 text-gold" />
+                </span>
+                <span class="text-base text-ink-body">{h}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <Button href="/about" variant="dark">My Story</Button>
+      </div>
+    </div>
+  </div>
+</section>

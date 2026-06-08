@@ -1,0 +1,24 @@
+---
+import { featuredIn } from '@data/stats';
+---
+
+<section id="trust-bar" class="bg-white py-12 md:py-16">
+  <div class="max-w-site mx-auto px-6 lg:px-10 text-center">
+    <p
+      class="text-[11px] uppercase tracking-[0.35em] text-ink-muted mb-8 font-medium"
+    >
+      As Featured In
+    </p>
+    <ul
+      class="flex flex-wrap items-center justify-center gap-x-10 gap-y-6 md:gap-x-14"
+    >
+      {
+        featuredIn.map((f) => (
+          <li class="text-base md:text-lg font-serif text-ink/40 hover:text-gold transition-colors duration-300 tracking-wide italic">
+            {f.name}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

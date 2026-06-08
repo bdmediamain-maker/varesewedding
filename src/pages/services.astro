@@ -1,0 +1,108 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import PageHero from '@layouts/PageHero.astro';
+import SectionHeader from '@components/ui/SectionHeader.astro';
+import LatestPosts from '@components/home/LatestPosts.astro';
+import Button from '@components/ui/Button.astro';
+import { services, packages } from '@data/services';
+import { heroImages } from '@data/site';
+import { Icon } from 'astro-icon/components';
+---
+
+<PageLayout
+  title="Services · Wedding Planning in Italy"
+  description="Full-service Italian wedding planning — from paperwork and flowers to music, photography, catering and beyond. Choose the package that fits your story."
+>
+  <PageHero
+    image={heroImages.flowersHero}
+    title="Services"
+    preLabel="What we handle"
+    intro="Everything that turns a date in your calendar into the most beautiful day of your life."
+  />
+
+  <section class="bg-cream py-20 md:py-30">
+    <div class="max-w-site mx-auto px-6 lg:px-10">
+      <SectionHeader
+        preLabel="Our packages"
+        title="Four Ways to <em class='italic font-light text-gold'>Plan Together</em>"
+        intro="Pick the level of support that fits — pricing on enquiry, every package fully tailored."
+      />
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5" data-reveal>
+        {
+          packages.map((p, i) => (
+            <article
+              data-reveal
+              data-reveal-delay={String((i % 4) + 1)}
+              class="bg-white rounded-2xl p-7 card-hover flex flex-col"
+            >
+              <p class="text-[11px] uppercase tracking-[0.25em] text-gold mb-3">
+                Package
+              </p>
+              <h3 class="font-serif text-2xl text-ink mb-2">{p.name}</h3>
+              <p class="text-sm text-ink-muted mb-6 italic">{p.sub}</p>
+              <ul class="space-y-3 mb-8 flex-1">
+                {p.bullets.map((b) => (
+                  <li class="flex gap-2 text-sm text-ink-body leading-snug">
+                    <Icon name="lucide:check" class="w-4 h-4 text-gold shrink-0 mt-0.5" />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+              <Button href="/contact" variant="outline" size="md">
+                Enquire
+              </Button>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-parchment py-20 md:py-30">
+    <div class="max-w-site mx-auto px-6 lg:px-10">
+      <SectionHeader
+        preLabel="What we do, line by line"
+        title="Nine Services, <em class='italic font-light text-gold'>One Team</em>"
+      />
+      <div class="space-y-20 md:space-y-28">
+        {
+          services.map((s, i) => (
+            <div
+              data-reveal
+              class={`grid lg:grid-cols-2 gap-10 lg:gap-16 items-center ${
+                i % 2 === 1 ? 'lg:[direction:rtl]' : ''
+              }`}
+            >
+              <div class="img-zoom rounded-2xl overflow-hidden aspect-[5/4] lg:[direction:ltr]">
+                <img
+                  src={s.image}
+                  alt={s.title}
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="lg:[direction:ltr]">
+                <div class="icon-container icon-bg-gold mb-5">
+                  <Icon name={s.icon} class="w-8 h-8 text-ink" />
+                </div>
+                <h3 class="h-display text-3xl mb-4">{s.title}</h3>
+                <p class="text-base text-ink-body max-w-prose">
+                  {s.description}
+                </p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream-sage py-20">
+    <div class="max-w-narrow mx-auto px-6 text-center" data-reveal>
+      <h2 class="h-display mb-6">Ready to start planning?</h2>
+      <Button href="/contact" variant="dark" size="lg">Request a Quote</Button>
+    </div>
+  </section>
+
+  <LatestPosts />
+</PageLayout>

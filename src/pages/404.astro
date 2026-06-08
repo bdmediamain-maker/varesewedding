@@ -1,0 +1,35 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import Button from '@components/ui/Button.astro';
+import { heroImages } from '@data/site';
+---
+
+<PageLayout title="Page not found" noindex hideMobileBar>
+  <section
+    class="relative min-h-[80vh] flex items-center justify-center overflow-hidden text-white"
+  >
+    <img
+      src={heroImages.villaBalbianello}
+      alt=""
+      class="absolute inset-0 w-full h-full object-cover"
+    />
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="relative z-10 text-center px-6 max-w-narrow">
+      <img
+        src="/images/logo.png"
+        alt="Varese Wedding"
+        width="180"
+        height="216"
+        class="h-32 md:h-40 w-auto mx-auto mb-6"
+        style="filter: brightness(0) invert(1) opacity(0.9);"
+      />
+      <p class="font-script text-gold text-4xl md:text-5xl mb-4">Oh no</p>
+      <h1 class="font-serif text-5xl md:text-7xl mb-6">Page Not Found</h1>
+      <p class="text-base md:text-lg text-white/85 mb-10 max-w-prose mx-auto">
+        Even the most beautiful weddings have unexpected moments — let's get you
+        back on track.
+      </p>
+      <Button href="/" variant="gold" size="lg">Go Back Home</Button>
+    </div>
+  </section>
+</PageLayout>

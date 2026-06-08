@@ -1,0 +1,107 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import PageHero from '@layouts/PageHero.astro';
+import Button from '@components/ui/Button.astro';
+import { posts } from '@data/posts';
+
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
+}
+
+const { post } = Astro.props;
+const related = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
+---
+
+<PageLayout
+  title={post.title}
+  description={post.excerpt}
+  image={post.cover}
+>
+  <PageHero
+    image={post.cover}
+    preLabel={`${post.category} · ${post.date}`}
+    title={post.title}
+  />
+
+  <article class="bg-parchment py-20 md:py-30">
+    <div class="max-w-text mx-auto px-6">
+      <div class="prose-text space-y-6 text-base md:text-lg text-ink-body leading-relaxed">
+        <p class="text-lg md:text-xl font-serif italic text-ink first-letter:font-serif first-letter:text-6xl first-letter:float-left first-letter:mr-3 first-letter:leading-none first-letter:text-gold">
+          {post.excerpt}
+        </p>
+        <p>
+          Real-wedding stories live here. Once we ingest the original WordPress
+          articles or add new posts as Markdown files under
+          <code class="bg-cream px-2 py-0.5 rounded text-sm">src/content/blog/</code>,
+          this template will render them with Astro Content Collections — complete
+          with images, captions and rich text.
+        </p>
+        <p>
+          For now this is a placeholder so the route exists, the design is in
+          place and the SEO is covered.
+        </p>
+      </div>
+
+      <div class="mt-16 pt-10 border-t border-border flex items-center gap-5">
+        <div
+          class="w-16 h-16 rounded-full bg-gold-gradient flex items-center justify-center text-white font-serif text-2xl shrink-0"
+        >
+          L
+        </div>
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-gold mb-1">
+            Written by
+          </p>
+          <p class="font-serif text-xl text-ink">Laura Orlando</p>
+          <p class="text-sm text-ink-muted">
+            Founder · Varese Wedding · planning Italian weddings since 2006
+          </p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section class="bg-cream py-20">
+    <div class="max-w-site mx-auto px-6 lg:px-10">
+      <h2 class="font-serif text-3xl text-center mb-12">Keep reading</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+        {
+          related.map((p) => (
+            <a
+              href={`/blog/${p.slug}`}
+              class="img-zoom group flex gap-5 bg-white rounded-2xl overflow-hidden card-hover"
+            >
+              <div class="w-40 shrink-0 aspect-square overflow-hidden">
+                <img
+                  src={p.cover}
+                  alt={p.title}
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="py-5 pr-5 flex-1 min-w-0">
+                <p class="text-[10px] uppercase tracking-[0.2em] text-gold mb-1.5">
+                  {p.category} · {p.date}
+                </p>
+                <h3 class="font-serif text-lg text-ink leading-snug group-hover:text-gold transition-colors">
+                  {p.title}
+                </h3>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream-sage py-20">
+    <div class="max-w-narrow mx-auto px-6 text-center" data-reveal>
+      <p class="pre-label mb-3">Could this be yours?</p>
+      <h2 class="h-display mb-8">
+        Plan your <em class="italic font-light text-gold">Italian wedding</em>
+        with us.
+      </h2>
+      <Button href="/contact" variant="dark" size="lg">Request a Quote</Button>
+    </div>
+  </section>
+</PageLayout>

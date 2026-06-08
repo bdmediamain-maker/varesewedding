@@ -1,0 +1,60 @@
+---
+import { Icon } from 'astro-icon/components';
+
+import { heroImages } from '@data/site';
+
+const placeholders = [
+  heroImages.lakeComo,
+  heroImages.tuscanyVenue,
+  heroImages.villaBalbianello,
+  heroImages.chiantiHero,
+  heroImages.italyLakes,
+  heroImages.blog2,
+];
+---
+
+<section class="bg-parchment py-20 md:py-24">
+  <div class="max-w-site mx-auto px-6 lg:px-10">
+    <div class="text-center mb-12" data-reveal>
+      <p class="font-script text-4xl text-gold mb-2">Follow Our Journey</p>
+      <a
+        href="https://www.instagram.com/varese_wedding/"
+        target="_blank"
+        rel="noopener"
+        class="inline-flex items-center gap-2 text-sm uppercase tracking-[0.25em] text-ink hover:text-gold transition-colors"
+      >
+        <Icon name="lucide:instagram" class="w-4 h-4" />
+        @varese_wedding
+      </a>
+    </div>
+
+    <div
+      data-reveal
+      class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2 md:gap-3"
+    >
+      {
+        placeholders.map((src, i) => (
+          <a
+            href="https://www.instagram.com/varese_wedding/"
+            target="_blank"
+            rel="noopener"
+            class="img-zoom relative aspect-square rounded-md overflow-hidden block group"
+          >
+            <img
+              src={src}
+              alt={`Instagram post ${i + 1}`}
+              loading="lazy"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-ink/0 group-hover:bg-ink/30 transition-colors flex items-center justify-center">
+              <Icon
+                name="lucide:instagram"
+                class="w-7 h-7 text-white opacity-0 group-hover:opacity-100 transition-opacity"
+              />
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

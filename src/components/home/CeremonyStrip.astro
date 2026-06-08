@@ -1,0 +1,43 @@
+---
+import SectionHeader from '@components/ui/SectionHeader.astro';
+import { ceremonyCategories } from '@data/ceremonies';
+import { Icon } from 'astro-icon/components';
+---
+
+<section class="bg-cream-sage py-20 md:py-30">
+  <div class="max-w-site mx-auto px-6 lg:px-10">
+    <SectionHeader
+      preLabel="What we do"
+      title="Your Ceremony, <em class='font-light italic text-gold'>Your Way</em>"
+      intro="Whether intimate or grand, legally binding or freely personal — Italy makes space for every story."
+    />
+
+    <div data-reveal class="grid md:grid-cols-3 gap-6 md:gap-8 mb-12">
+      {
+        ceremonyCategories.map((c, i) => (
+          <div
+            data-reveal
+            data-reveal-delay={String(i + 1)}
+            class="benefit-card text-center"
+          >
+            <div class={`icon-container ${c.bgClass} mx-auto`}>
+              <Icon name={c.icon} class="w-8 h-8 text-ink" />
+            </div>
+            <h3 class="font-serif text-2xl text-ink mb-2">{c.label}</h3>
+            <p class="text-sm text-ink-muted tracking-wide">{c.sub}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="text-center">
+      <a
+        href="/ceremonies"
+        class="inline-flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-ink hover:text-gold transition-colors font-medium"
+      >
+        View all 9 ceremony types
+        <span class="btn-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>

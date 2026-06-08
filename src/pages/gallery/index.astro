@@ -1,0 +1,51 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import PageHero from '@layouts/PageHero.astro';
+import { albums } from '@data/gallery';
+import { heroImages } from '@data/site';
+---
+
+<PageLayout
+  title="Gallery · Real Italian Weddings"
+  description="Real weddings, real emotions — fourteen love stories captured across Italy by our trusted photographers."
+>
+  <PageHero
+    image={heroImages.italyLakes}
+    title="Gallery"
+    preLabel="Real weddings"
+    intro="Fourteen love stories. Fourteen Italian backdrops. Same care, every time."
+  />
+
+  <section class="bg-parchment py-20 md:py-30">
+    <div class="max-w-site mx-auto px-6 lg:px-10">
+      <div
+        class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5"
+      >
+        {
+          albums.map((a, i) => (
+            <a
+              href={`/gallery/${a.slug}`}
+              data-reveal
+              data-reveal-delay={String((i % 4) + 1)}
+              class="img-zoom relative block aspect-square rounded-xl overflow-hidden card-hover group"
+            >
+              <img
+                src={a.cover}
+                alt={`${a.couple} — ${a.location}`}
+                loading="lazy"
+                class="absolute inset-0 w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+              <div class="absolute bottom-0 left-0 right-0 p-4 md:p-5 text-white">
+                <p class="font-serif text-xl md:text-2xl">{a.couple}</p>
+                <p class="text-[10px] uppercase tracking-[0.2em] text-gold mt-1">
+                  {a.location}
+                </p>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</PageLayout>

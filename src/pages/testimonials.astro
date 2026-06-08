@@ -1,0 +1,78 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import PageHero from '@layouts/PageHero.astro';
+import Button from '@components/ui/Button.astro';
+import { testimonials } from '@data/testimonials';
+import { heroImages } from '@data/site';
+import { Icon } from 'astro-icon/components';
+---
+
+<PageLayout
+  title="Testimonials · What Our Couples Say"
+  description="Read the words of couples who planned their Italian wedding with Varese Wedding — from Lake Como to the Dolomites."
+>
+  <PageHero
+    image={heroImages.chiantiHero}
+    title="Testimonials"
+    preLabel="In their words"
+    intro="Eight love stories told by the couples themselves."
+  />
+
+  <section class="bg-parchment py-20 md:py-30">
+    <div class="max-w-site mx-auto px-6 lg:px-10">
+      <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+        {
+          testimonials.map((t, i) => (
+            <article
+              data-reveal
+              data-reveal-delay={String((i % 2) + 1)}
+              class="bg-white border border-cream-sage rounded-2xl p-8 card-hover relative"
+            >
+              <Icon
+                name="lucide:quote"
+                class="absolute top-6 right-6 w-8 h-8 text-gold/20"
+              />
+              <div class="flex items-center gap-2 mb-5" aria-label={`${t.rating} out of 5 stars`}>
+                {Array.from({ length: t.rating }).map(() => (
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#C9A96E" stroke="#C9A96E" stroke-width="1" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z" />
+                  </svg>
+                ))}
+              </div>
+              <p class="font-serif text-lg leading-relaxed text-ink-body italic mb-7">
+                "{t.quote}"
+              </p>
+              <div class="flex items-center gap-4 pt-5 border-t border-cream-sage">
+                <div class="w-12 h-12 rounded-full bg-gold-gradient flex items-center justify-center text-white font-serif text-lg shrink-0">
+                  {t.couple.split('&').map((s) => s.trim()[0]).join('')}
+                </div>
+                <div>
+                  <p class="font-serif text-base text-ink">{t.couple}</p>
+                  <p class="text-[11px] uppercase tracking-[0.18em] text-ink-muted">
+                    {t.ceremony} · {t.location} · {t.country}
+                  </p>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream-sage py-20">
+    <div class="max-w-narrow mx-auto px-6 text-center" data-reveal>
+      <span class="award-badge mb-6">
+        <Icon name="lucide:award" class="w-3.5 h-3.5" />
+        WeddingWire Couple's Choice
+      </span>
+      <h2 class="h-display mt-6 mb-6">Read more reviews on WeddingWire</h2>
+      <Button
+        href="https://www.weddingwire.com"
+        variant="dark"
+      >
+        Visit WeddingWire
+      </Button>
+    </div>
+  </section>
+</PageLayout>

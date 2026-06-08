@@ -1,0 +1,14 @@
+---
+type Props = { text?: string };
+const {
+  text = 'Destination weddings in Italy since 2006 — Italian Lakes · Tuscany · Amalfi · Venice',
+} = Astro.props;
+---
+
+<div class="bg-cream-sage">
+  <div
+    class="max-w-site mx-auto px-6 py-2.5 text-center text-[11px] uppercase tracking-[0.3em] text-ink/80"
+  >
+    {text}
+  </div>
+</div>

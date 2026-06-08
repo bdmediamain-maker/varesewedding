@@ -1,0 +1,77 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import PageHero from '@layouts/PageHero.astro';
+import SectionHeader from '@components/ui/SectionHeader.astro';
+import { magazineCovers, features } from '@data/press';
+import { heroImages } from '@data/site';
+---
+
+<PageLayout
+  title="Press & Features · Varese Wedding"
+  description="Selected magazine covers and editorial features — our weddings as seen in the world's most beautiful bridal publications."
+>
+  <PageHero
+    image={heroImages.lakeComo}
+    title="Press <em class='italic font-light'>& Features</em>"
+    preLabel="As seen in"
+    intro="Some of our beautiful weddings have appeared on the pages of the world's most loved bridal magazines."
+  />
+
+  <section class="bg-parchment py-20 md:py-30">
+    <div class="max-w-site mx-auto px-6 lg:px-10">
+      <SectionHeader preLabel="On the cover" title="As Seen In" />
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-5 md:gap-6">
+        {
+          magazineCovers.map((m, i) => (
+            <figure
+              data-reveal
+              data-reveal-delay={String((i % 3) + 1)}
+              class="img-zoom rounded-2xl overflow-hidden card-hover"
+            >
+              <div class="aspect-[3/4] overflow-hidden bg-cream">
+                <img
+                  src={m.image}
+                  alt={`${m.outlet} — ${m.title}`}
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <figcaption class="bg-white p-5 text-center">
+                <p class="font-serif text-lg text-ink">{m.outlet}</p>
+                <p class="text-[11px] uppercase tracking-[0.2em] text-ink-muted mt-1">
+                  {m.title}
+                </p>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream py-20 md:py-30">
+    <div class="max-w-site mx-auto px-6 lg:px-10">
+      <SectionHeader preLabel="Featured on" title="Online Features" />
+      <ul
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4 max-w-narrow mx-auto"
+      >
+        {
+          features.map((f, i) => (
+            <li
+              data-reveal
+              data-reveal-delay={String((i % 3) + 1)}
+              class="flex items-baseline justify-between gap-4 py-3 border-b border-border/40"
+            >
+              <span class="font-serif text-lg text-ink leading-tight">
+                {f.outlet}
+              </span>
+              <span class="text-[10px] uppercase tracking-[0.2em] text-ink-muted text-right shrink-0">
+                {f.title}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</PageLayout>

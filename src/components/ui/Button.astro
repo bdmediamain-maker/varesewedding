@@ -1,0 +1,38 @@
+---
+type Props = {
+  href?: string;
+  variant?: 'dark' | 'light' | 'outline' | 'gold';
+  size?: 'md' | 'lg';
+  arrow?: boolean;
+  type?: 'button' | 'submit';
+  class?: string;
+};
+const {
+  href,
+  variant = 'dark',
+  size = 'md',
+  arrow = true,
+  type = 'button',
+  class: className = '',
+} = Astro.props;
+
+const variantClass =
+  variant === 'light'
+    ? 'btn-pill-light'
+    : variant === 'outline'
+      ? 'btn-pill-outline'
+      : variant === 'gold'
+        ? 'btn-pill-gold'
+        : '';
+const sizeClass = size === 'lg' ? 'text-sm px-10 py-4' : '';
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+  href={href}
+  type={!href ? type : undefined}
+  class={`btn-pill ${variantClass} ${sizeClass} ${className}`}
+>
+  <slot />
+  {arrow && <span class="btn-arrow">→</span>}
+</Tag>

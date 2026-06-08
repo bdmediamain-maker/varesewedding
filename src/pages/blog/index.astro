@@ -1,0 +1,52 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import PageHero from '@layouts/PageHero.astro';
+import { posts } from '@data/posts';
+import { heroImages } from '@data/site';
+---
+
+<PageLayout
+  title="Blog · Real Italian Weddings"
+  description="Stories, vendor finds and planning notes from real Italian weddings — curated by Laura Orlando."
+>
+  <PageHero
+    image={heroImages.venuesHero}
+    title="Our <em class='italic font-light'>Journal</em>"
+    preLabel="Real weddings, real stories"
+  />
+
+  <section class="bg-parchment py-20 md:py-30">
+    <div class="max-w-site mx-auto px-6 lg:px-10">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        {
+          posts.map((p, i) => (
+            <a
+              href={`/blog/${p.slug}`}
+              data-reveal
+              data-reveal-delay={String((i % 3) + 1)}
+              class="img-zoom group block bg-white rounded-2xl overflow-hidden card-hover"
+            >
+              <div class="aspect-[4/3] overflow-hidden">
+                <img
+                  src={p.cover}
+                  alt={p.title}
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="p-7">
+                <p class="text-[11px] uppercase tracking-[0.2em] text-gold mb-3">
+                  {p.category} · {p.date}
+                </p>
+                <h3 class="font-serif text-2xl text-ink mb-3 group-hover:text-gold transition-colors">
+                  {p.title}
+                </h3>
+                <p class="text-sm text-ink-body line-clamp-3">{p.excerpt}</p>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</PageLayout>

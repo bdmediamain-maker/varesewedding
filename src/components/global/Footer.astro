@@ -1,0 +1,118 @@
+---
+import { site } from '@data/site';
+import { navLinks } from '@data/nav';
+---
+
+<footer class="bg-ink text-white/80 pt-20 pb-10">
+  <div class="max-w-site mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+      <div class="lg:col-span-1">
+        <a href="/" class="inline-flex items-end gap-3 leading-none mb-5">
+          <img
+            src="/images/logo.png"
+            alt="Varese Wedding"
+            width="180"
+            height="216"
+            class="h-20 w-auto"
+            style="filter: brightness(0) invert(1) opacity(0.85);"
+          />
+          <span class="font-script text-gold text-lg leading-none pb-2"
+            >since 2006</span
+          >
+        </a>
+        <p class="text-sm leading-relaxed text-white/60 max-w-prose">
+          {site.description}
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-xs uppercase tracking-[0.25em] text-gold mb-5">
+          Explore
+        </h4>
+        <ul class="flex flex-col gap-3 text-sm">
+          {
+            navLinks.slice(0, 5).map((l) => (
+              <li>
+                <a
+                  href={l.href}
+                  class="text-white/70 hover:text-gold transition-colors"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-xs uppercase tracking-[0.25em] text-gold mb-5">
+          Discover
+        </h4>
+        <ul class="flex flex-col gap-3 text-sm">
+          {
+            navLinks.slice(5).map((l) => (
+              <li>
+                <a
+                  href={l.href}
+                  class="text-white/70 hover:text-gold transition-colors"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-xs uppercase tracking-[0.25em] text-gold mb-5">
+          Get in Touch
+        </h4>
+        <ul class="flex flex-col gap-3 text-sm text-white/70">
+          <li>
+            <a href={`mailto:${site.email}`} class="hover:text-gold">
+              {site.email}
+            </a>
+          </li>
+          <li>Varese, Italy</li>
+        </ul>
+        <div class="flex gap-3 mt-6">
+          {
+            (
+              [
+                ['Facebook', site.social.facebook],
+                ['Instagram', site.social.instagram],
+                ['Pinterest', site.social.pinterest],
+                ['Vimeo', site.social.vimeo],
+              ] as const
+            ).map(([label, url]) => (
+              <a
+                href={url}
+                aria-label={label}
+                target="_blank"
+                rel="noopener"
+                class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center hover:border-gold hover:bg-gold/10 hover:text-gold transition-colors text-xs"
+              >
+                {label[0]}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/40"
+    >
+      <p>
+        © {new Date().getFullYear()}
+        {site.name} · {site.founder} · P. IVA / VAT IT-XXXXXXXXXX
+      </p>
+      <div class="flex gap-6">
+        <a href="/privacy" class="hover:text-gold">Privacy Policy</a>
+        <a href="/cookies" class="hover:text-gold">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>

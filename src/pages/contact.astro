@@ -1,0 +1,300 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import { site, heroImages } from '@data/site';
+import { Icon } from 'astro-icon/components';
+
+const serviceOptions = [
+  'Venue search',
+  'Catholic ceremony',
+  'Civil ceremony',
+  'Symbolic ceremony',
+  'Religious (other)',
+  'Photography',
+  'Video',
+  'Flowers',
+  'Music — ceremony',
+  'Music — reception',
+  'DJ',
+  'Live band',
+  'Hair & make-up',
+  'Wedding cake',
+  'Catering',
+  'Wedding favors',
+  'Stationery',
+  'Transport',
+  'Welcome dinner',
+  'Farewell brunch',
+  'Hotel block',
+  'Legal paperwork',
+];
+
+const heroSlides = [
+  heroImages.lakeComo,
+  heroImages.tuscanyVenue,
+  heroImages.villaBalbianello,
+  heroImages.chiantiHero,
+  heroImages.italyLakes,
+];
+
+const inputClass =
+  'w-full px-4 py-3 bg-cream rounded-md border border-border focus:border-gold focus:outline-none text-sm';
+const labelClass =
+  'block text-[11px] uppercase tracking-[0.22em] text-ink-muted mb-2';
+---
+
+<PageLayout
+  title="Contact · Request a Quote"
+  description="Get in touch with Laura Orlando to plan your Italian wedding. Free initial consultation, no obligation."
+  hideMobileBar
+>
+  <section class="relative w-full min-h-[55vh] flex items-end overflow-hidden">
+    <div class="absolute inset-0">
+      {
+        heroSlides.map((src, i) => (
+          <img
+            src={src}
+            alt=""
+            loading={i === 0 ? 'eager' : 'lazy'}
+            class={`contact-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-[1400ms] ${
+              i === 0 ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        ))
+      }
+      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/30"></div>
+    </div>
+    <div class="relative max-w-site mx-auto px-6 lg:px-10 pb-16 md:pb-24 w-full text-white">
+      <p class="pre-label mb-3" style="color: #C9A96E;">Get in touch</p>
+      <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-tight">
+        Hello and <em class="italic font-light">Welcome!</em>
+      </h1>
+      <p class="mt-6 text-base md:text-lg text-white/85 max-w-prose">
+        Fill the form below or schedule a complimentary call. We answer every
+        enquiry within 24 hours.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-parchment py-20 md:py-30">
+    <div class="max-w-site mx-auto px-6 lg:px-10">
+      <div class="grid lg:grid-cols-[1.4fr_1fr] gap-12 lg:gap-20">
+        <form
+          class="bg-white rounded-2xl p-8 md:p-12 shadow-[0_20px_60px_rgba(0,0,0,0.04)]"
+          action="https://formspree.io/f/your-endpoint"
+          method="POST"
+          data-reveal
+        >
+          <p class="pre-label-uppercase mb-2">Step 01</p>
+          <h2 class="font-serif text-3xl text-ink mb-8">About you</h2>
+
+          <div class="grid sm:grid-cols-2 gap-5 mb-10">
+            <div>
+              <label class={labelClass} for="first_name">First name *</label>
+              <input class={inputClass} id="first_name" name="first_name" type="text" required />
+            </div>
+            <div>
+              <label class={labelClass} for="last_name">Last name *</label>
+              <input class={inputClass} id="last_name" name="last_name" type="text" required />
+            </div>
+            <div>
+              <label class={labelClass} for="email">Email *</label>
+              <input class={inputClass} id="email" name="email" type="email" required />
+            </div>
+            <div>
+              <label class={labelClass} for="phone">Phone *</label>
+              <input class={inputClass} id="phone" name="phone" type="tel" required />
+            </div>
+            <div>
+              <label class={labelClass} for="country">Country</label>
+              <input class={inputClass} id="country" name="country" type="text" />
+            </div>
+            <div>
+              <label class={labelClass} for="city">City *</label>
+              <input class={inputClass} id="city" name="city" type="text" required />
+            </div>
+            <div>
+              <label class={labelClass} for="been_married">Have you been married?</label>
+              <select class={inputClass} id="been_married" name="been_married">
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+              </select>
+            </div>
+            <div>
+              <label class={labelClass} for="divorce_date">Divorce date (if any)</label>
+              <input class={inputClass} id="divorce_date" name="divorce_date" type="date" />
+            </div>
+          </div>
+
+          <p class="pre-label-uppercase mb-2">Step 02</p>
+          <h2 class="font-serif text-3xl text-ink mb-8">Your project</h2>
+
+          <div class="grid sm:grid-cols-2 gap-5 mb-6">
+            <div>
+              <label class={labelClass} for="wedding_date">Preferred wedding date</label>
+              <input class={inputClass} id="wedding_date" name="wedding_date" type="date" />
+            </div>
+            <div>
+              <label class={labelClass} for="guests">Estimated guests</label>
+              <input class={inputClass} id="guests" name="guests" type="number" min="2" />
+            </div>
+            <div>
+              <label class={labelClass} for="location">Location preference</label>
+              <input class={inputClass} id="location" name="location" type="text" placeholder="Lake Como, Tuscany…" />
+            </div>
+            <div>
+              <label class={labelClass} for="accommodation">Accommodation needed?</label>
+              <input class={inputClass} id="accommodation" name="accommodation" type="text" />
+            </div>
+            <div>
+              <label class={labelClass} for="ceremony">Type of ceremony</label>
+              <select class={inputClass} id="ceremony" name="ceremony">
+                <option>Civil</option>
+                <option>Catholic</option>
+                <option>Symbolic</option>
+                <option>Protestant</option>
+                <option>Jewish</option>
+                <option>Hindu</option>
+                <option>Same-sex</option>
+                <option>Elopement</option>
+                <option>Orthodox</option>
+              </select>
+            </div>
+            <div>
+              <label class={labelClass} for="reception">Reception</label>
+              <select class={inputClass} id="reception" name="reception">
+                <option>Day</option>
+                <option>Evening</option>
+                <option>Both</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mb-10">
+            <label class={labelClass} for="venue_description">Venue description / vision</label>
+            <textarea class={inputClass} id="venue_description" name="venue_description" rows="4"></textarea>
+          </div>
+
+          <p class="pre-label-uppercase mb-2">Step 03</p>
+          <h2 class="font-serif text-3xl text-ink mb-6">Services you'd like</h2>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-2 gap-y-3 mb-10">
+            {
+              serviceOptions.map((s) => (
+                <label class="flex items-start gap-2 text-sm cursor-pointer hover:text-gold transition-colors">
+                  <input
+                    type="checkbox"
+                    name="services"
+                    value={s}
+                    class="mt-1 w-4 h-4 accent-gold cursor-pointer"
+                  />
+                  <span class="leading-snug">{s}</span>
+                </label>
+              ))
+            }
+          </div>
+
+          <div class="mb-10">
+            <label class={labelClass} for="budget">Approximate budget</label>
+            <select class={inputClass} id="budget" name="budget">
+              <option>Under €20k</option>
+              <option>€20k – €40k</option>
+              <option>€40k – €70k</option>
+              <option>€70k – €100k</option>
+              <option>€100k – €150k</option>
+              <option>€150k+</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+
+          <input
+            type="text"
+            name="_honey"
+            class="hidden"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
+
+          <p class="text-xs text-ink-muted italic mb-6">
+            Please insert a valid email — otherwise we won't be able to reach
+            you with a tailored quote.
+          </p>
+
+          <button type="submit" class="btn-pill btn-pill-gold w-full sm:w-auto text-sm px-12 py-5">
+            <Icon name="lucide:send" class="w-4 h-4" />
+            Send Your Request
+            <span class="btn-arrow">→</span>
+          </button>
+        </form>
+
+        <aside
+          data-reveal
+          data-reveal-delay="1"
+          class="space-y-10 lg:sticky lg:top-28 self-start"
+        >
+          <div class="bg-cream-sage rounded-2xl p-8">
+            <p class="pre-label mb-2">Get in touch</p>
+            <h3 class="font-serif text-2xl text-ink mb-6">Reach Laura directly</h3>
+            <ul class="space-y-4 text-sm">
+              <li class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-white flex items-center justify-center">
+                  <Icon name="lucide:mail" class="w-4 h-4 text-gold" />
+                </span>
+                <a href={`mailto:${site.email}`} class="text-ink hover:text-gold transition-colors">
+                  {site.email}
+                </a>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-white flex items-center justify-center">
+                  <Icon name="lucide:map-pin" class="w-4 h-4 text-gold" />
+                </span>
+                <span class="text-ink">Varese, Italy</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-border p-8">
+            <h3 class="font-serif text-xl text-ink mb-4">Follow our journey</h3>
+            <div class="flex gap-3">
+              <a
+                href={site.social.instagram}
+                aria-label="Instagram"
+                class="w-11 h-11 rounded-full border border-border flex items-center justify-center hover:bg-gold hover:text-white hover:border-gold transition-colors"
+              >
+                <Icon name="lucide:instagram" class="w-4 h-4" />
+              </a>
+              <a
+                href={site.social.facebook}
+                aria-label="Facebook"
+                class="w-11 h-11 rounded-full border border-border flex items-center justify-center hover:bg-gold hover:text-white hover:border-gold transition-colors"
+              >
+                <Icon name="lucide:facebook" class="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden border border-border">
+            <iframe
+              src="https://www.google.com/maps?q=Varese%2C+Italy&output=embed"
+              title="Varese, Italy"
+              class="w-full h-64 grayscale"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<script>
+  const slides = document.querySelectorAll<HTMLImageElement>('.contact-slide');
+  if (slides.length > 1) {
+    let i = 0;
+    setInterval(() => {
+      slides[i].classList.replace('opacity-100', 'opacity-0');
+      i = (i + 1) % slides.length;
+      slides[i].classList.replace('opacity-0', 'opacity-100');
+    }, 5500);
+  }
+</script>

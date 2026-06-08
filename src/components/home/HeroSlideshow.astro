@@ -1,0 +1,107 @@
+---
+import { heroImages } from '@data/site';
+import { trustBadges } from '@data/stats';
+import { Icon } from 'astro-icon/components';
+
+const slides = [
+  heroImages.lakeComo,
+  heroImages.villaBalbianello,
+  heroImages.tuscanyVenue,
+  heroImages.italyLakes,
+];
+---
+
+<section
+  class="relative w-full min-h-[100vh] flex items-center justify-center overflow-hidden"
+>
+  <div id="hero-slides" class="absolute inset-0">
+    {
+      slides.map((src, i) => (
+        <img
+          src={src}
+          alt={`Italian wedding scene ${i + 1}`}
+          loading={i === 0 ? 'eager' : 'lazy'}
+          fetchpriority={i === 0 ? 'high' : 'auto'}
+          class={`hero-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-[1400ms] ease-in-out ${
+            i === 0 ? 'opacity-100' : 'opacity-0'
+          }`}
+          data-index={i}
+        />
+      ))
+    }
+  </div>
+
+  <div
+    class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/60"
+  >
+  </div>
+
+  <div
+    class="relative z-10 max-w-site mx-auto px-6 lg:px-10 text-center text-white py-30"
+  >
+    <p
+      data-reveal
+      class="font-script text-gold text-3xl md:text-4xl mb-4"
+      style="text-shadow: 0 2px 12px rgba(0,0,0,0.4);"
+    >
+      Crafted with love since 2006
+    </p>
+
+    <h1
+      data-reveal
+      data-reveal-delay="1"
+      class="font-serif font-light text-5xl md:text-7xl lg:text-[88px] leading-[0.95] tracking-tight mb-8"
+    >
+      <span class="font-medium">Dream Weddings</span>
+      <span class="block italic font-light mt-1">in Italy</span>
+    </h1>
+
+    <div
+      data-reveal
+      data-reveal-delay="2"
+      class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
+    >
+      <a href="/contact" class="btn-pill btn-pill-gold text-sm px-10 py-4">
+        Start Planning
+        <span class="btn-arrow">→</span>
+      </a>
+      <a
+        href="/gallery"
+        class="btn-pill btn-pill-light text-sm px-10 py-4"
+      >
+        View Our Weddings
+        <span class="btn-arrow">→</span>
+      </a>
+    </div>
+
+    <div
+      data-reveal
+      data-reveal-delay="3"
+      class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 max-w-4xl mx-auto"
+    >
+      {
+        trustBadges.map((b) => (
+          <div class="glass rounded-2xl px-4 py-4 flex items-center justify-center gap-2 text-white">
+            <Icon name={b.icon} class="w-4 h-4 text-gold shrink-0" />
+            <span class="text-[11px] md:text-xs uppercase tracking-[0.18em] font-medium">
+              {b.label}
+            </span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+</section>
+
+<script>
+  const slides = document.querySelectorAll<HTMLImageElement>('.hero-slide');
+  if (slides.length > 1) {
+    let i = 0;
+    setInterval(() => {
+      slides[i].classList.replace('opacity-100', 'opacity-0');
+      i = (i + 1) % slides.length;
+      slides[i].classList.replace('opacity-0', 'opacity-100');
+    }, 6000);
+  }
+</script>

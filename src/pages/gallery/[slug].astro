@@ -1,0 +1,65 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import PageHero from '@layouts/PageHero.astro';
+import Button from '@components/ui/Button.astro';
+import { albums } from '@data/gallery';
+
+export function getStaticPaths() {
+  return albums.map((a) => ({ params: { slug: a.slug }, props: { album: a } }));
+}
+
+const { album } = Astro.props;
+const images =
+  album.images.length > 0
+    ? album.images
+    : Array.from({ length: 8 }).map(() => album.cover);
+---
+
+<PageLayout
+  title={`${album.couple} · ${album.location}`}
+  description={`Real wedding album: ${album.couple} in ${album.location}, ${album.date}.`}
+  image={album.cover}
+>
+  <PageHero
+    image={album.cover}
+    preLabel={`${album.location} · ${album.date}`}
+    title={album.couple}
+  />
+
+  <nav class="bg-white border-b border-border">
+    <div
+      class="max-w-site mx-auto px-6 lg:px-10 py-4 text-xs uppercase tracking-[0.2em] text-ink-muted"
+    >
+      <a href="/gallery" class="hover:text-gold">Gallery</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink">{album.couple}</span>
+    </div>
+  </nav>
+
+  <section class="bg-parchment py-16 md:py-24">
+    <div class="max-w-site mx-auto px-6 lg:px-10">
+      <div class="columns-1 sm:columns-2 lg:columns-3 gap-4 md:gap-5">
+        {
+          images.map((src, i) => (
+            <div
+              class="break-inside-avoid mb-4 md:mb-5 rounded-xl overflow-hidden img-zoom"
+            >
+              <img
+                src={src}
+                alt={`${album.couple} wedding photo ${i + 1}`}
+                loading="lazy"
+                class="w-full h-auto"
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream-sage py-16">
+    <div class="max-w-narrow mx-auto px-6 text-center" data-reveal>
+      <Button href="/gallery" variant="outline">Back to gallery</Button>
+    </div>
+  </section>
+</PageLayout>

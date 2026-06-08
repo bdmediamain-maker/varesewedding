@@ -1,0 +1,150 @@
+---
+import '../styles/global.css';
+import { site } from '@data/site';
+
+type Props = {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+};
+
+const {
+  title,
+  description = site.description,
+  image = 'https://www.varesewedding.com/wp-content/uploads/2021/02/lake_como_wedding-scaled.jpg',
+  noindex = false,
+} = Astro.props;
+
+const fullTitle = title
+  ? `${title} | ${site.name}`
+  : `${site.founder} · Wedding Planner Italy since ${site.foundedYear} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, site.url).toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: site.name,
+  description: site.description,
+  url: site.url,
+  email: site.email,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: site.locality,
+    addressCountry: site.country,
+  },
+  founder: { '@type': 'Person', name: site.founder },
+  foundingDate: String(site.foundedYear),
+  areaServed: 'Italy',
+  sameAs: [
+    site.social.facebook,
+    site.social.instagram,
+    site.social.twitter,
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/jpeg" sizes="32x32" href="/favicon-32x32.jpg" />
+    <link rel="icon" type="image/jpeg" sizes="192x192" href="/favicon-192x192.jpg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.jpg" />
+    <link rel="shortcut icon" href="/favicon-32x32.jpg" />
+    <meta name="msapplication-TileImage" content="/favicon-270x270.jpg" />
+    <meta name="msapplication-TileColor" content="#FDFCF8" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#FDFCF8" />
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preconnect"
+      href="https://www.varesewedding.com"
+      crossorigin
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only fixed top-4 left-4 z-[100]"
+      >Skip to content</a
+    >
+    <slot />
+
+    <script>
+      // Scroll reveal
+      const els = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window && els.length) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('revealed');
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -10% 0px' }
+        );
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('revealed'));
+      }
+
+      // Counter animation
+      const counters = document.querySelectorAll('[data-counter]');
+      if ('IntersectionObserver' in window && counters.length) {
+        const io2 = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (!e.isIntersecting) return;
+              const el = e.target as HTMLElement;
+              const target = parseFloat(el.dataset.counter || '0');
+              const suffix = el.dataset.suffix || '';
+              const duration = 1600;
+              const start = performance.now();
+              const tick = (now: number) => {
+                const p = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - p, 3);
+                const val =
+                  target >= 100
+                    ? Math.floor(target * eased)
+                    : (target * eased).toFixed(0);
+                el.textContent = `${val}${suffix}`;
+                if (p < 1) requestAnimationFrame(tick);
+                else el.textContent = `${target}${suffix}`;
+              };
+              requestAnimationFrame(tick);
+              io2.unobserve(el);
+            });
+          },
+          { threshold: 0.4 }
+        );
+        counters.forEach((c) => io2.observe(c));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+---
+type Props = {
+  image: string;
+  preLabel?: string;
+  title: string;
+  intro?: string;
+  height?: 'sm' | 'md' | 'lg';
+};
+const { image, preLabel, title, intro, height = 'md' } = Astro.props;
+const heightClass =
+  height === 'lg'
+    ? 'min-h-[80vh]'
+    : height === 'sm'
+      ? 'min-h-[50vh]'
+      : 'min-h-[65vh]';
+---
+
+<section
+  class={`relative w-full ${heightClass} flex items-end overflow-hidden`}
+>
+  <img
+    src={image}
+    alt=""
+    loading="eager"
+    class="absolute inset-0 w-full h-full object-cover"
+  />
+  <div
+    class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/40"
+  >
+  </div>
+  <div class="relative max-w-site mx-auto px-6 lg:px-10 pb-16 md:pb-24 w-full text-white">
+    {
+      preLabel && (
+        <p class="pre-label text-gold mb-3" style="color: #C9A96E">
+          {preLabel}
+        </p>
+      )
+    }
+    <h1
+      class="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-tight max-w-3xl"
+      set:html={title}
+    />
+    {
+      intro && (
+        <p class="mt-6 text-base md:text-lg text-white/85 max-w-prose">
+          {intro}
+        </p>
+      )
+    }
+  </div>
+</section>

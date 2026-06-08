@@ -1,0 +1,24 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Navbar from '@components/global/Navbar.astro';
+import Footer from '@components/global/Footer.astro';
+import MobileStickyBar from '@components/global/MobileStickyBar.astro';
+
+type Props = {
+  title?: string;
+  description?: string;
+  image?: string;
+  hideMobileBar?: boolean;
+};
+
+const { hideMobileBar = false, ...rest } = Astro.props;
+---
+
+<BaseLayout {...rest}>
+  <Navbar />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer />
+  {!hideMobileBar && <MobileStickyBar />}
+</BaseLayout>

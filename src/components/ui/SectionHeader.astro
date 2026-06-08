@@ -1,0 +1,40 @@
+---
+type Props = {
+  preLabel?: string;
+  preLabelStyle?: 'script' | 'uppercase';
+  title: string;
+  intro?: string;
+  align?: 'center' | 'left';
+  light?: boolean;
+};
+const {
+  preLabel,
+  preLabelStyle = 'uppercase',
+  title,
+  intro,
+  align = 'center',
+  light = false,
+} = Astro.props;
+const alignClass = align === 'center' ? 'text-center mx-auto' : 'text-left';
+const titleColor = light ? 'text-white' : '';
+const introColor = light ? 'text-white/70' : 'text-ink-muted';
+---
+
+<header class={`max-w-text ${alignClass} mb-12 md:mb-16`}>
+  {
+    preLabel && (
+      <p
+        class={
+          preLabelStyle === 'script'
+            ? 'pre-label mb-3'
+            : 'pre-label-uppercase mb-4'
+        }
+      >
+        {preLabel}
+      </p>
+    )
+  }
+  <h2 class={`h-display ${titleColor}`} set:html={title} />
+  {align === 'center' && <span class="divider-gold" />}
+  {intro && <p class={`text-base ${introColor} mt-4`}>{intro}</p>}
+</header>

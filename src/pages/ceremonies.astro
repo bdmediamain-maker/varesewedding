@@ -1,0 +1,79 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import PageHero from '@layouts/PageHero.astro';
+import LatestPosts from '@components/home/LatestPosts.astro';
+import { ceremonies } from '@data/ceremonies';
+import { heroImages } from '@data/site';
+---
+
+<PageLayout
+  title="Ceremonies in Italy · Civil, Religious, Symbolic"
+  description="From civil and Catholic ceremonies to symbolic elopements, Jewish chuppahs and Hindu mandaps — nine ways to say 'I do' in Italy."
+>
+  <PageHero
+    image={heroImages.ceremonyHero}
+    title="Ceremonies"
+    preLabel="Nine ways to say yes"
+    intro="Whether intimate or legally binding, religious or secular — your ceremony, made in Italy."
+  />
+
+  <section class="bg-parchment py-20 md:py-30">
+    <div class="max-w-site mx-auto px-6 lg:px-10">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        {
+          ceremonies.map((c, i) => (
+            <article
+              data-reveal
+              data-reveal-delay={String((i % 3) + 1)}
+              class="img-zoom group bg-white rounded-2xl overflow-hidden card-hover"
+            >
+              <div class="aspect-[4/3] overflow-hidden">
+                <img
+                  src={c.image}
+                  alt={c.title}
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="p-7">
+                <h3 class="font-serif text-2xl text-ink mb-3 group-hover:text-gold transition-colors">
+                  {c.title}
+                </h3>
+                <p class="text-sm text-ink-body leading-relaxed">
+                  {c.description}
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream-sage py-20">
+    <div
+      class="max-w-narrow mx-auto px-6 text-center"
+      data-reveal
+    >
+      <p class="pre-label mb-3">Stay inspired</p>
+      <h2 class="h-display mb-6">Receive our wedding journal</h2>
+      <p class="text-base text-ink-body mb-8 max-w-prose mx-auto">
+        Real Italian weddings, vendor finds and planning notes — once a month, never more.
+      </p>
+      <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+        <input
+          type="email"
+          required
+          placeholder="Your email"
+          class="flex-1 px-5 py-4 bg-white rounded-full border border-border focus:border-gold focus:outline-none text-sm"
+        />
+        <button type="submit" class="btn-pill">
+          Subscribe
+          <span class="btn-arrow">→</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <LatestPosts />
+</PageLayout>
